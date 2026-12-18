@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>قرية قسطا | تصميم مؤمن البربري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 85px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 16px 16px 18px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .header .subtitle {
+      font-size: 0.76rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .designer-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fef08a;
+    }
+
+    .add-btn-header {
+      background: #ffffff;
+      border: none;
+      color: var(--primary-dark);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-box {
+      margin-top: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 0.88rem;
+      background: white;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 16px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    /* Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #065f46, #0f766e);
+      color: white;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      opacity: 0.94;
+    }
+
+    .hero-credit {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    /* Quick Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .quick-item {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .quick-item:active {
+      transform: scale(0.95);
+    }
+
+    .quick-item .icon {
+      font-size: 1.45rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .quick-item span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    .card-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-call {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-del {
+      flex: 0 0 auto;
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 8px 11px;
+    }
+
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Emergency Box */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .emergency-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--danger);
+    }
+
+    .emergency-card strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .emergency-card span {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Footer signature */
+    .designer-footer {
+      text-align: center;
+      margin-top: 22px;
+      padding: 14px;
+      background: white;
+      border-radius: 16px;
+      border: 1px dashed #94a3b8;
+    }
+
+    .designer-footer strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    .designer-footer span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 60;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 20px 16px 28px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1>دليل قرية قسطا 🌿</h1>
+        <div class="subtitle">مركز كفر الزيات • محافظة الغربية</div>
+        <div class="designer-pill">✨ تصميم: مؤمن البربري</div>
+      </div>
+      <button class="add-btn-header" onclick="openModal()">+ أضف خدمة</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="globalSearch" placeholder="ابحث عن طبيب، صنايعي، محل، خبر، فصيلة دم..." oninput="renderAll()" />
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero-card">
+        <h2>أهلاً بكم في تطبيق قرية قسطا</h2>
+        <p>
+          منصة مجتمعية شاملة لأهالي قرية قسطا العريقة: دليل الأطباء والحرفيين، أخبار ومناسبات القرية، بنك الدم، ومواعيد المواصلات في مكان واحد.
+        </p>
+        <div class="hero-credit">تصميم وإعداد: مؤمن البربري 🌿</div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-item" onclick="goToDirectory('طبي')">
+          <span class="icon">🩺</span>
+          <span>أطباء وصيدليات</span>
+        </div>
+        <div class="quick-item" onclick="goToDirectory('صنايعية')">
+          <span class="icon">🔧</span>
+          <span>صنايعية</span>
+        </div>
+        <div class="quick-item" onclick="switchTab('blood')">
+          <span class="icon">🩸</span>
+          <span>بنك الدم</span>
+        </div>
+        <div class="quick-item" onclick="switchTab('market')">
+          <span class="icon">🚐</span>
+          <span>المواصلات</span>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>📢 آخر أخبار ومناسبات القرية</span>
+      </div>
+      <div id="newsContainer"></div>
+
+      <div class="designer-footer">
+        <strong>تصميم: مؤمن البربري</strong>
+        <span>تطبيق خدمي مجتمعي لأهالي قرية قسطا • كفر الزيات</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIRECTORY -->
+    <section id="tab-directory" class="tab-section">
+      <div class="section-title">📒 دليل خدمات قرية قسطا</div>
+      <div class="chips" id="dirChips">
+        <button class="chip active" onclick="filterDirectory('الكل', this)">الكل</button>
+        <button class="chip" onclick="filterDirectory('طبي', this)">أطباء وصيدليات</button>
+        <button class="chip" onclick="filterDirectory('صنايعية', this)">صنايعية</button>
+        <button class="chip" onclick="filterDirectory('محلات', this)">محلات وتوصيل</button>
+        <button class="chip" onclick="filterDirectory('تعليم', this)">مدارس ومكاتب</button>
+      </div>
+      <div id="directoryContainer"></div>
+    </section>
+
+    <!-- TAB 3: BLOOD & EMERGENCY -->
+    <section id="tab-blood" class="tab-section">
+      <div class="section-title">🚨 أرقام الطوارئ السريعة</div>
+      <div class="emergency-grid">
+        <a href="tel:123" class="emergency-card">
+          <strong>123</strong>
+          <span>الإسعاف</span>
+        </a>
+        <a href="tel:180" class="emergency-card">
+          <strong>180</strong>
+          <span>المطافئ</span>
+        </a>
+        <a href="tel:122" class="emergency-card">
+          <strong>122</strong>
+          <span>الشرطة</span>
+        </a>
+      </div>
+
+      <div class="section-title">
+        <span>🩸 بنك دم شباب قسطا</span>
+      </div>
+      <div class="chips" id="bloodChips">
+        <button class="chip active" onclick="filterBlood('الكل', this)">الكل</button>
+        <button class="chip" onclick="filterBlood('O+', this)">O+</button>
+        <button class="chip" onclick="filterBlood('A+', this)">A+</button>
+        <button class="chip" onclick="filterBlood('B+', this)">B+</button>
+        <button class="chip" onclick="filterBlood('AB+', this)">AB+</button>
+        <button class="chip" onclick="filterBlood('O-', this)">O-</button>
+      </div>
+      <div id="bloodContainer"></div>
+    </section>
+
+    <!-- TAB 4: TRANSPORT & MARKET -->
+    <section id="tab-market" class="tab-section">
+      <div class="section-title">🚐 مواعيد وخطوط المواصلات</div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">خط قسطا ⇄ كفر الزيات</div>
+          <span class="badge">يعمل يومياً</span>
+        </div>
+        <p class="card-desc">الموقف الرئيسي بقرية قسطا • من 6:00 صباحاً حتى 10:00 مساءً.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">توصيل ومشاوير داخل القرية</div>
+          <span class="badge badge-warn">خدمة الأهالي</span>
+        </div>
+        <p class="card-desc">يمكنك إضافة أرقام السائقين والتوصيل بالضغط على زر "+ أضف خدمة" في الأعلى.</p>
+      </div>
+
+      <div class="section-title">🛒 سوق قرية قسطا (بيع وشراء)</div>
+      <div id="marketContainer"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home')" id="nav-home">
+      <span class="nav-icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('directory')" id="nav-directory">
+      <span class="nav-icon">📒</span>
+      <span>الدليل</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('blood')" id="nav-blood">
+      <span class="nav-icon">🩸</span>
+      <span>الطوارئ والدم</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('market')" id="nav-market">
+      <span class="nav-icon">🛒</span>
+      <span>المواصلات والسوق</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Add Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>إضافة بيانات جديدة لقرية قسطا</h3>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label>نوع الإضافة</label>
+      <select id="itemType" onchange="toggleFormFields()">
+        <option value="directory">إضافة خدمة / طبيب / صنايعي للدليل</option>
+        <option value="news">إضافة خبر / مناسبة للقرية</option>
+        <option value="blood">تسجيل متبرع في بنك الدم</option>
+        <option value="market">إضافة إعلان في سوق القرية</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="categoryGroup">
+      <label>القسم</label>
+      <select id="itemCategory">
+        <option value="طبي">أطباء وصيدليات</option>
+        <option value="صنايعية">صنايعية وحرفيين</option>
+        <option value="محلات">محلات وتوصيل</option>
+        <option value="تعليم">مدارس ومكاتب</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="bloodGroupWrap" style="display:none;">
+      <label>فصيلة الدم</label>
+      <select id="bloodTypeInput">
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="AB+">AB+</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label id="titleLabel">الاسم / العنوان</label>
+      <input type="text" id="itemTitle" placeholder="مثال: عيادة د. أحمد / سباك / إعلان..." />
+    </div>
+
+    <div class="form-group">
+      <label>التفاصيل أو العنوان داخل قسطا</label>
+      <textarea id="itemDesc" rows="2" placeholder="اكتب التفاصيل أو المواعيد..."></textarea>
+    </div>
+
+    <div class="form-group" id="phoneGroup">
+      <label>رقم الهاتف (للاتصال والواتساب)</label>
+      <input type="tel" id="itemPhone" placeholder="010xxxxxxxx" />
+    </div>
+
+    <button class="btn btn-call" style="width:100%; padding:12px;" onclick="saveNewItem()">حفظ وإضافة الآن</button>
+  </div>
+</div>
+
+<script>
+  const defaultData = {
+    news: [
+      {
+        id: 1,
+        title: "أهلاً بكم في دليل قرية قسطا الرقمي",
+        badge: "تصميم مؤمن البربري",
+        desc: "يمكنك استخدام هذا القسم لنشر أخبار القرية، القوافل الطبية، نتائج الطلاب، ومناسبات الأهالي.",
+        date: "اليوم"
+      },
+      {
+        id: 2,
+        title: "نموذج تنويه: مواعيد صرف التموين والمعاشات",
+        badge: "خدمات عامة",
+        desc: "مساحة لإبلاغ أهالي قسطا بمواعيد الصرف أو تنويهات الوحدة المحلية والجمعية الزراعية.",
+        date: "تجريبي"
+      }
+    ],
+    directory: [
+      {
+        id: 101,
+        title: "صيدلية القرية (نموذج تجريبي)",
+        category: "طبي",
+        desc: "الشارع الرئيسي - قرية قسطا • توصيل الأدوية للمنازل",
+        phone: "01000000001"
+      },
+      {
+        id: 102,
+        title: "عيادة الباطنة والأطفال (نموذج تجريبي)",
+        category: "طبي",
+        desc: "مواعيد العمل يومياً من 5 مساءً إلى 10 مساءً",
+        phone: "01000000002"
+      },
+      {
+        id: 103,
+        title: "فني سباكة وكهرباء منازل (نموذج تجريبي)",
+        category: "صنايعية",
+        desc: "تأسيس وصيانة السباكة والكهرباء داخل قسطا والقرى المجاورة",
+        phone: "01000000003"
+      },
+      {
+        id: 104,
+        title: "سوبر ماركت البركة (نموذج تجريبي)",
+        category: "محلات",
+        desc: "مواد غذائية ومنظفات • دليفري سريع داخل القرية",
+        phone: "01000000004"
+      },
+      {
+        id: 105,
+        title: "مكتبة وخدمات طلابية (نموذج تجريبي)",
+        category: "تعليم",
+        desc: "تصوير مستندات وأدوات مدرسية بقرية قسطا",
+        phone: "01000000005"
+      }
+    ],
+    blood: [
+      {
+        id: 201,
+        name: "متبرع مسجل 1 (نموذج تجريبي)",
+        type: "O+",
+        area: "وسط البلد - قسطا",
+        phone: "01000000006"
+      },
+      {
+        id: 202,
+        name: "متبرع مسجل 2 (نموذج تجريبي)",
+        type: "A+",
+        area: "الناحية الشرقية - قسطا",
+        phone: "01000000007"
+      }
+    ],
+    market: [
+      {
+        id: 301,
+        title: "منتجات ألبان وفطير فلاحي (نموذج تجريبي)",
+        desc: "إنتاج منزلي لأهالي القرية بالطلب المسبق، التواصل عبر الهاتف.",
+        phone: "01000000008",
+        date: "اليوم"
+      }
+    ]
+  };
+
+  let appData = JSON.parse(localStorage.getItem('qasta_momen_data')) || defaultData;
+  let currentDirFilter = 'الكل';
+  let currentBloodFilter = 'الكل';
+
+  function saveToStorage() {
+    localStorage.setItem('qasta_momen_data', JSON.stringify(appData));
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatWaLink(phone) {
+    const clean = (phone || '').replace(/\D/g, '');
+    if (clean.startsWith('0')) return 'https://wa.me/2' + clean;
+    return 'https://wa.me/' + clean;
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    document.getElementById('nav-' + tabName).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToDirectory(cat) {
+    switchTab('directory');
+    currentDirFilter = cat;
+    document.querySelectorAll('#dirChips .chip').forEach(c => {
+      c.classList.toggle('active', c.textContent.includes(cat));
+    });
+    renderDirectory();
+  }
+
+  function filterDirectory(cat, btn) {
+    currentDirFilter = cat;
+    document.querySelectorAll('#dirChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderDirectory();
+  }
+
+  function filterBlood(type, btn) {
+    currentBloodFilter = type;
+    document.querySelectorAll('#bloodChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderBlood();
+  }
+
+  function getSearchQuery() {
+    return (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  }
+
+  function renderNews() {
+    const q = getSearchQuery();
+    const list = appData.news.filter(item =>
+      !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+    );
+    const el = document.getElementById('newsContainer');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-state">لا توجد أخبار مطابقة للبحث</div>';
+      return;
+    }
+    el.innerHTML = list.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${escapeHtml(item.title)}</div>
+          <span class="badge">${escapeHtml(item.badge || 'خبر')}</span>
+        </div>
+        <p class="card-desc">${escapeHtml(item.desc)}</p>
+        <div class="card-meta">
+          <span>📅 ${escapeHtml(item.date || 'اليوم')}</span>
+          <button class="btn btn-del" onclick="deleteItem('news', ${item.id})">حذف</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderDirectory() {
+    const q = getSearchQuery();
+    const list = appData.directory.filter(item => {
+      const matchCat = currentDirFilter === 'الكل' || item.category === currentDirFilter;
+      const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+    const el = document.getElementById('directoryContainer');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-state">لا توجد خدمات مطابقة في هذا القسم</div>';
+      return;
+    }
+    el.innerHTML = list.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${escapeHtml(item.title)}</div>
+          <span class="badge">${escapeHtml(item.category)}</span>
+        </div>
+        <p class="card-desc">${escapeHtml(item.desc)}</p>
+        <div class="card-actions">
+          <a href="tel:${escapeHtml(item.phone)}" class="btn btn-call">📞 اتصال</a>
+          <a href="${formatWaLink(item.phone)}" target="_blank" class="btn btn-wa">💬 واتساب</a>
+          <button class="btn btn-del" onclick="deleteItem('directory', ${item.id})">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderBlood() {
+    const q = getSearchQuery();
+    const list = appData.blood.filter(item => {
+      const matchType = currentBloodFilter === 'الكل' || item.type === currentBloodFilter;
+      const matchQ = !q || item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q) || item.area.toLowerCase().includes(q);
+      return matchType && matchQ;
+    });
+    const el = document.getElementById('bloodContainer');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-state">لا يوجد متبرعون مسجلون بهذه الفصيلة حالياً</div>';
+      return;
+    }
+    el.innerHTML = list.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${escapeHtml(item.name)}</div>
+          <span class="badge badge-danger">${escapeHtml(item.type)}</span>
+        </div>
+        <p class="card-desc">📍 ${escapeHtml(item.area)}</p>
+        <div class="card-actions">
+          <a href="tel:${escapeHtml(item.phone)}" class="btn btn-call">📞 اتصال عاجل</a>
+          <a href="${formatWaLink(item.phone)}" target="_blank" class="btn btn-wa">💬 واتساب</a>
+          <button class="btn btn-del" onclick="deleteItem('blood', ${item.id})">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderMarket() {
+    const q = getSearchQuery();
+    const list = appData.market.filter(item =>
+      !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+    );
+    const el = document.getElementById('marketContainer');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-state">لا توجد إعلانات في سوق القرية حالياً</div>';
+      return;
+    }
+    el.innerHTML = list.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${escapeHtml(item.title)}</div>
+          <span class="badge badge-warn">${escapeHtml(item.date || 'سوق قسطا')}</span>
+        </div>
+        <p class="card-desc">${escapeHtml(item.desc)}</p>
+        <div class="card-actions">
+          <a href="tel:${escapeHtml(item.phone)}" class="btn btn-call">📞 اتصال</a>
+          <a href="${formatWaLink(item.phone)}" target="_blank" class="btn btn-wa">💬 واتساب</a>
+          <button class="btn btn-del" onclick="deleteItem('market', ${item.id})">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderAll() {
+    renderNews();
+    renderDirectory();
+    renderBlood();
+    renderMarket();
+  }
+
+  function deleteItem(section, id) {
+    if (!confirm('هل تريد حذف هذا العنصر؟')) return;
+    appData[section] = appData[section].filter(item => item.id !== id);
+    saveToStorage();
+    renderAll();
+  }
+
+  function openModal() {
+    document.getElementById('addModal').classList.add('open');
+    toggleFormFields();
+  }
+
+  function closeModal() {
+    document.getElementById('addModal').classList.remove('open');
+  }
+
+  function toggleFormFields() {
+    const type = document.getElementById('itemType').value;
+    document.getElementById('categoryGroup').style.display = type ===
